@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 """
-Script de teste rápido para validar a migração SQLite/Postgres.
+Script de teste rapido para validar a migracao SQLite/Postgres.
 
 Uso:
-  python test_database.py        # Testa SQLite (padrão)
-  DATABASE_URL=... python test_database.py  # Testa Postgres (se psycopg2 instalado)
+  python tests/test_database.py  # (rodar de dentro de backend/) Testa SQLite (padrao)
+  DATABASE_URL=... python tests/test_database.py  # Testa Postgres (se psycopg2 instalado)
 """
 import sys
 import os
@@ -15,11 +15,12 @@ def test_sqlite():
     print("TESTE: SQLite (sem DATABASE_URL)")
     print("=" * 60)
 
-    # Certifique-se de que não há DATABASE_URL
+    # Certifique-se de que nao ha DATABASE_URL
     if "DATABASE_URL" in os.environ:
-        print("[SKIP] DATABASE_URL já definida")
+        print("[SKIP] DATABASE_URL ja definida")
         return False
 
+    sys.path.insert(0, ".")
     from app.database import USE_POSTGRES, get_db, init_db
 
     if USE_POSTGRES:
@@ -39,7 +40,7 @@ def test_sqlite():
     init_db()
     print("[OK] init_db() bem-sucedido")
 
-    # Testar conexão
+    # Testar conexao
     conn = get_db()
     try:
         # COUNT
@@ -94,14 +95,14 @@ def test_postgres():
 
     database_url = os.getenv("DATABASE_URL")
     if not database_url:
-        print("[SKIP] DATABASE_URL não definida")
-        return True  # Skip, não é falha
+        print("[SKIP] DATABASE_URL nao definida")
+        return True  # Skip, nao eh falha
 
     try:
         import psycopg2
     except ImportError:
-        print("[SKIP] psycopg2 não instalado (pip install psycopg2-binary)")
-        return True  # Skip, não é falha
+        print("[SKIP] psycopg2 nao instalado (pip install psycopg2-binary)")
+        return True  # Skip, nao eh falha
 
     from app.database import USE_POSTGRES
 
@@ -119,7 +120,7 @@ def test_postgres():
         init_db()
         print("[OK] init_db() bem-sucedido (tabelas criadas/verificadas)")
 
-        # Testar conexão
+        # Testar conexao
         conn = get_db()
         try:
             # COUNT
@@ -151,9 +152,9 @@ def test_postgres():
 def main():
     """Executa testes."""
     print("\n")
-    print("" + "=" * 58 + "")
-    print("" + " Teste de Migração SQLite/Postgres ".center(58) + "")
-    print("" + "=" * 58 + "╝")
+    print("=" * 60)
+    print("Teste de Migracao SQLite/Postgres".center(60))
+    print("=" * 60)
 
     results = []
 

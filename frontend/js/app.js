@@ -60,6 +60,7 @@ const api = {
   criarDiaria: (payload) => apiCall('/diarias', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}),
   editarDiaria: (id, payload) => apiCall('/diarias/'+id, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}),
   excluirDiaria: (id) => apiCall('/diarias/'+id, {method:'DELETE'}),
+  criarSimulacao: (payload) => apiCall('/simulacoes', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}),
 };
 
 // ---------- tabs ----------
@@ -145,6 +146,30 @@ function handleFile(file){
   };
   reader.readAsArrayBuffer(file);
 }
+
+// ---------- Switch tipo de lançamento ----------
+function tipoAtual() {
+  return document.querySelector('input[name="tipo-lancamento"]:checked').value;
+}
+
+// Atualiza o botão principal conforme o modo
+function atualizarBotaoPrincipal() {
+  const btn = document.querySelector('#btn-calcular');
+  if (!btn) return;
+  if (tipoAtual() === 'simulacao') {
+    btn.textContent = 'Simular prazo';
+  } else {
+    btn.textContent = 'Calcular valor';
+  }
+}
+
+// Escuta a troca dos radios
+document.querySelectorAll('input[name="tipo-lancamento"]').forEach(radio => {
+  radio.addEventListener('change', atualizarBotaoPrincipal);
+});
+
+// Garante o texto correto já na primeira carga
+atualizarBotaoPrincipal();
 
 // Remove acentos (marcas de combinação Unicode 0300–036F) depois de normalize('NFD').
 const DIACRITICS_RE = new RegExp('[' + String.fromCharCode(0x0300) + '-' + String.fromCharCode(0x036f) + ']', 'g');
