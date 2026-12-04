@@ -47,7 +47,6 @@ const api = {
   upsertProduto: (p) => apiCall('/produtos', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(p)}),
   updateProduto: (codigoOriginal, p) => apiCall('/produtos/'+encodeURIComponent(codigoOriginal), {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(p)}),
   deleteProduto: (codigo) => apiCall('/produtos/'+encodeURIComponent(codigo), {method:'DELETE'}),
-  restaurarProdutos: () => apiCall('/produtos/restaurar', {method:'POST'}),
   calcular: (itens) => apiCall('/recibos/calcular', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({itens})}),
   salvarRecibo: (payload) => apiCall('/recibos', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}),
   getRecibos: () => apiCall('/recibos'),
@@ -455,18 +454,6 @@ $('#btn-add-produto').addEventListener('click', ()=>{
     $('#produto-search').value='';
     produtos = await api.getProdutos();
     renderProdutosTable();
-  });
-});
-
-$('#btn-restaurar-catalogo').addEventListener('click', ()=>{
-  confirmModal('Restaurar tabela original?', 'Isso substitui a tabela de preços atual pelo catálogo original. Suas edições manuais serão perdidas.', async ()=>{
-    try{
-      produtos = await api.restaurarProdutos();
-      renderProdutosTable();
-      showToast('Tabela original restaurada.');
-    }catch(e){
-      $('#produtos-alert').innerHTML = '<div class="alert alert-error">⚠ '+escapeHtml(e.message)+'</div>';
-    }
   });
 });
 

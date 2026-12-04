@@ -66,3 +66,6 @@ skills-lock.json
 # Notas pessoais de estudo e organização (ficam só no computador)
 TAREFAS.md
 LOG.md
+
+# Cópia local do catálogo com preços reais (nunca subir)
+backend/data/*.real.json
