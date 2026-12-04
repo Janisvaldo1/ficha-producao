@@ -35,6 +35,21 @@
       <p>Informe os itens e o nome da encomenda. O sistema confere os preços e soma o valor a receber.</p>
     </div>
 
+    <!-- Switch: tipo de lançamento (entra antes do card principal) -->
+<fieldset class="f-modo">
+  <legend>O que você está fazendo?</legend>
+  <div class="modo-opcoes">
+    <label class="modo-opcao">
+      <input type="radio" name="tipo-lancamento" value="recibo" checked>
+      Recibo entregue
+    </label>
+    <label class="modo-opcao">
+      <input type="radio" name="tipo-lancamento" value="simulacao">
+      Simulação
+    </label>
+  </div>
+</fieldset>
+
     <div class="card">
       <div class="etapa">
         <h2>1. Itens do recibo</h2>
