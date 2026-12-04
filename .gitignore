@@ -63,3 +63,6 @@ dist/
 # Skills de agentes de IA (uso local)
 .agents/
 skills-lock.json
+# Notas pessoais de estudo e organização (ficam só no computador)
+TAREFAS.md
+LOG.md
