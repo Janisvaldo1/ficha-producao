@@ -99,26 +99,6 @@ def remover_produto(codigo: str):
         conn.close()
 
 
-@app.post("/api/produtos/restaurar", response_model=List[schemas.Produto])
-def restaurar_catalogo():
-    """Apaga a tabela de preços atual e recarrega o catálogo original do seed."""
-    import json
-    from .database import SEED_PATH
-
-    produtos = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-    conn = get_db()
-    try:
-        conn.execute("DELETE FROM produtos")
-        conn.executemany(
-            "INSERT INTO produtos (codigo, nome, preco) VALUES (:codigo, :nome, :preco)",
-            produtos,
-        )
-        conn.commit()
-        return produtos
-    finally:
-        conn.close()
-
-
 # ---------- cálculo de recibo ----------
 
 def _calcular(conn, itens: List[schemas.ItemCalculo]) -> schemas.ReciboCalculado:
